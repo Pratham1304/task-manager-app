@@ -4,15 +4,7 @@ const taskRoutes = require('./routes/tasks');
 
 const app = express();
 
-// Apply CORS to all routes (automatically handles preflight OPTIONS)
-app.use(cors({
-  origin: [
-    'http://localhost:5173',
-    'https://task-manager-app-wood-eight.vercel.app'
-  ],
-  credentials: true
-}));
-
+app.use(cors({ origin: '*' }));
 app.use(express.json());
 app.use('/tasks', taskRoutes);
 
