@@ -1,35 +1,29 @@
 const express = require('express');
 const cors = require('cors');
 const taskRoutes = require('./routes/tasks');
-const cors = require('cors');
 
 const app = express();
 
-
+// Allowed origins for CORS
 const allowedOrigins = [
-  'http://localhost:5173', // Your local frontend
-  'https://your-frontend-app.vercel.app' // You'll update this after deployment
-];
+  'http://localhost:5173',
+  'https://your-frontend-app.vercel.app', // update this after Vercel deploy
+  process.env.CLIENT_URL                   // from Render env variable
+].filter(Boolean); // removes undefined/null
 
-const corsOptions = {
+app.use(cors({
   origin: function (origin, callback) {
-    if (!origin || allowedOrigins.indexOf(origin) !== -1) {
+    // Allow requests with no origin (like mobile apps or curl)
+    if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));
     }
   },
-  credentials: true,
-  optionsSuccessStatus: 200
-};
-
-app.use(cors(corsOptions));
-
-app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173'
+  credentials: true
 }));
-app.use(express.json());
 
+app.use(express.json());
 app.use('/tasks', taskRoutes);
 
 app.get('/', (req, res) => {
