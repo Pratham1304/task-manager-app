@@ -4,14 +4,18 @@ const taskRoutes = require('./routes/tasks');
 
 const app = express();
 
-// Simple CORS: allow specific origins
+// ✅ Robust CORS setup
 app.use(cors({
   origin: [
     'http://localhost:5173',
-    'https://task-manager-app-wood-eight.vercel.app' // ✅ confirm spelling
+    'https://task-manager-app-wood-eight.vercel.app' // double‑check spelling
   ],
-  credentials: true
+  credentials: true,
+  optionsSuccessStatus: 200 // for legacy browsers
 }));
+
+// ✅ Explicitly handle preflight OPTIONS requests for all routes
+app.options('*', cors());
 
 app.use(express.json());
 app.use('/tasks', taskRoutes);
