@@ -7,7 +7,7 @@ const app = express();
 // Allowed origins for CORS
 const allowedOrigins = [
   'http://localhost:5173',
-  'https://your-frontend-app.vercel.app', // update this after Vercel deploy
+  'https://task-manager-app-woad-eight.vercel.app/', // update this after Vercel deploy
   process.env.CLIENT_URL                   // from Render env variable
 ].filter(Boolean); // removes undefined/null
 
@@ -27,7 +27,7 @@ app.use(express.json());
 app.use('/tasks', taskRoutes);
 
 app.get('/', (req, res) => {
-  res.send('Task Manager API is running');
+  res.send('Task Manager API is running');     
 });
 
 module.exports = app;
